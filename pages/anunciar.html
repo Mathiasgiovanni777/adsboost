@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anunciar — AdsBoost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    body { padding-top: 68px; background: var(--bg); }
+    .announce-wrap {
+      max-width: 860px; margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .announce-wrap h1 { font-family: var(--font-head); font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+    .announce-wrap > p { color: var(--muted); margin-bottom: 36px; }
+    .steps-progress {
+      display: flex; gap: 0; margin-bottom: 40px;
+    }
+    .sp-step {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .sp-step::before {
+      content: ''; position: absolute; top: 18px; right: 0;
+      width: 50%; height: 2px; background: var(--border);
+    }
+    .sp-step::after {
+      content: ''; position: absolute; top: 18px; left: 0;
+      width: 50%; height: 2px; background: var(--border);
+    }
+    .sp-step:first-child::after, .sp-step:last-child::before { display: none; }
+    .sp-dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--surface); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; z-index: 1; margin-bottom: 8px;
+      transition: all 0.3s;
+    }
+    .sp-step.active .sp-dot {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: var(--accent); color: var(--bg);
+    }
+    .sp-step.done .sp-dot {
+      background: rgba(0,245,160,0.2); border-color: var(--accent); color: var(--accent);
+    }
+    .sp-step span { font-size: 0.78rem; color: var(--muted); }
+    .sp-step.active span { color: var(--text); font-weight: 600; }
+    .form-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      margin-bottom: 24px;
+    }
+    .form-card h2 { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 24px; }
+    .form-row { margin-bottom: 20px; }
+    .form-row label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      color: var(--text); font-family: var(--font-body); font-size: 0.92rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+      border-color: rgba(0,245,160,0.4);
+    }
+    .form-row textarea { resize: vertical; min-height: 100px; }
+    .form-row input::placeholder, .form-row textarea::placeholder { color: var(--muted); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .upload-area {
+      border: 2px dashed var(--border); border-radius: var(--radius);
+      padding: 40px; text-align: center; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-area:hover { border-color: rgba(0,245,160,0.3); background: rgba(0,245,160,0.03); }
+    .upload-area span { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+    .upload-area p { color: var(--muted); font-size: 0.88rem; }
+    .plan-selector {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .plan-opt {
+      border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 18px 14px; text-align: center; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .plan-opt:hover { border-color: rgba(0,245,160,0.3); }
+    .plan-opt.selected { border-color: var(--accent); background: rgba(0,245,160,0.07); }
+    .plan-opt .po-name { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .plan-opt .po-price { color: var(--accent); font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .plan-opt .po-reach { font-size: 0.75rem; color: var(--muted); }
+    .form-actions { display: flex; gap: 14px; justify-content: flex-end; margin-top: 8px; }
+    .btn-back {
+      padding: 12px 28px; border-radius: 50px;
+      border: 1px solid var(--border); color: var(--muted);
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+      background: none;
+    }
+    .btn-back:hover { border-color: var(--text); color: var(--text); }
+    .success-screen {
+      display: none; text-align: center; padding: 60px 20px;
+    }
+    .success-screen .s-icon { font-size: 5rem; margin-bottom: 20px; }
+    .success-screen h2 { font-family: var(--font-head); font-size: 2rem; margin-bottom: 12px; }
+    .success-screen p { color: var(--muted); max-width: 400px; margin: 0 auto 32px; }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .plan-selector { grid-template-columns: 1fr 1fr; }
+      .form-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo">Ads<span>Boost</span></a>
+    <ul class="nav-links">
+      <li><a href="marketplace.html">Ver Anúncios</a></li>
+      <li><a href="dashboard.html" class="btn-nav">Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="announce-wrap">
+  <h1>Criar Anúncio 📢</h1>
+  <p>Publique seu anúncio em minutos e alcance milhares de pessoas.</p>
+
+  <!-- Progress -->
+  <div class="steps-progress" id="stepsProgress">
+    <div class="sp-step active" id="sp1"><div class="sp-dot">1</div><span>Informações</span></div>
+    <div class="sp-step" id="sp2"><div class="sp-dot">2</div><span>Fotos</span></div>
+    <div class="sp-step" id="sp3"><div class="sp-dot">3</div><span>Plano</span></div>
+    <div class="sp-step" id="sp4"><div class="sp-dot">4</div><span>Publicar</span></div>
+  </div>
+
+  <!-- STEP 1: Info -->
+  <div id="step1">
+    <div class="form-card">
+      <h2>📋 Informações do Anúncio</h2>
+      <div class="form-row">
+        <label>Título do Anúncio *</label>
+        <input type="text" placeholder="Ex: Honda Civic 2022 — Impecável" maxlength="80" />
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Categoria *</label>
+          <select>
+            <option value="">Selecionar...</option>
+            <option>Veículos</option><option>Imóveis</option><option>Eletrônicos</option>
+            <option>Moda</option><option>Serviços</option><option>Empregos</option>
+            <option>Pets</option><option>Cursos</option><option>Alimentação</option><option>Outros</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Preço (R$)</label>
+          <input type="number" placeholder="0,00" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Descrição *</label>
+        <textarea placeholder="Descreva detalhes do produto ou serviço..."></textarea>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label>Estado</label>
+          <select>
+            <option>SP</option><option>RJ</option><option>MG</option><option>RS</option>
+            <option>PR</option><option>BA</option><option>PE</option><option>CE</option><option>Outros</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Cidade</label>
+          <input type="text" placeholder="Sua cidade" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label>WhatsApp para contato</label>
+        <input type="tel" placeholder="(11) 99999-9999" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" onclick="goStep(2)">Próximo: Fotos →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Photos -->
+  <div id="step2" style="display:none">
+    <div class="form-card">
+      <h2>📸 Fotos do Anúncio</h2>
+      <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+        <span>📷</span>
+        <p><strong>Clique para adicionar fotos</strong><br/>JPG, PNG ou WEBP — máximo 10 fotos — 5MB cada</p>
+        <input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="previewImages(event)" />
+      </div>
+      <div id="imgPreview" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-back" onclick="goStep(1)">← Voltar</button>
+      <button class="btn-primary" onclick="goStep(3)">Próximo: Plano →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Plan -->
+  <div id="step3" style="display:none">
+    <div class="form-card">
+      <h2>🚀 Escolha o Plano de Impulsionamento</h2>
+      <div class="plan-selector">
+        <div class="plan-opt" data-plan="starter" onclick="selectPlan(this)">
+          <div class="po-name">Starter</div>
+          <div class="po-price">R$ 9</div>
+          <div class="po-reach">~2.000 pessoas</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:8px">7 dias</div>
+        </div>
+        <div class="plan-opt selected" data-plan="boost" onclick="selectPlan(this)">
+          <div class="po-name">Boost 🔥</div>
+          <div class="po-price">R$ 29</div>
+          <div class="po-reach">~8.000 pessoas</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:8px">15 dias</div>
+        </div>
+        <div class="plan-opt" data-plan="pro" onclick="selectPlan(this)">
+          <div class="po-name">Pro ⭐</div>
+          <div class="po-price">R$ 79</div>
+          <div class="po-reach">~25.000 pessoas</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:8px">30 dias</div>
+        </div>
+        <div class="plan-opt" data-plan="elite" onclick="selectPlan(this)">
+          <div class="po-name">Elite 👑</div>
+          <div class="po-price">R$ 199</div>
+          <div class="po-reach">~80.000 pessoas</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:8px">60 dias</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;padding:20px;background:var(--bg2);border-radius:var(--radius-sm)">
+        <p style="font-size:0.85rem;color:var(--muted)">💡 <strong style="color:var(--text)">Valor personalizado?</strong> Você pode pagar qualquer valor acima de R$ 9. O alcance será calculado proporcionalmente.</p>
+        <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+          <input type="number" id="customVal" placeholder="Ex: 50" min="9" style="max-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-family:var(--font-body);outline:none" oninput="calcCustom()" />
+          <span id="customReach" style="font-size:0.88rem;color:var(--accent)">Digite um valor</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-back" onclick="goStep(2)">← Voltar</button>
+      <button class="btn-primary" onclick="goStep(4)">Próximo: Pagamento →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Publish -->
+  <div id="step4" style="display:none">
+    <div class="form-card">
+      <h2>💳 Pagamento</h2>
+      <div style="padding:40px;text-align:center;border:2px dashed var(--border);border-radius:var(--radius)">
+        <div style="font-size:3rem;margin-bottom:16px">🔒</div>
+        <h3 style="font-family:var(--font-head);margin-bottom:10px">Formas de Pagamento</h3>
+        <p style="color:var(--muted);font-size:0.9rem;max-width:360px;margin:0 auto 20px">
+          Em breve: PIX, Cartão de Crédito e Boleto.<br/>
+          <strong style="color:var(--accent)">Em implementação pelo administrador.</strong>
+        </p>
+        <button class="btn-primary" onclick="showSuccess()">Simular Publicação</button>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-back" onclick="goStep(3)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="s-icon">🎉</div>
+    <h2>Anúncio publicado!</h2>
+    <p>Seu anúncio já está no ar. O algoritmo vai distribuí-lo para o seu público automaticamente.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="dashboard.html" class="btn-primary">Ver Dashboard</a>
+      <a href="marketplace.html" class="btn-ghost">Ver Marketplace</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function goStep(n) {
+    for (let i = 1; i <= 4; i++) {
+      const el = document.getElementById('step' + i);
+      if (el) el.style.display = i === n ? 'block' : 'none';
+      const sp = document.getElementById('sp' + i);
+      if (sp) {
+        sp.classList.remove('active', 'done');
+        if (i === n) sp.classList.add('active');
+        if (i < n) sp.classList.add('done');
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectPlan(el) {
+    document.querySelectorAll('.plan-opt').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function calcCustom() {
+    const val = parseInt(document.getElementById('customVal').value);
+    if (!val || val < 9) { document.getElementById('customReach').textContent = 'Mínimo R$ 9'; return; }
+    let reach;
+    if (val <= 9) reach = 2000;
+    else if (val <= 29) reach = Math.round(2000 + ((val - 9) / 20) * 6000);
+    else if (val <= 79) reach = Math.round(8000 + ((val - 29) / 50) * 17000);
+    else if (val <= 199) reach = Math.round(25000 + ((val - 79) / 120) * 55000);
+    else reach = Math.round(80000 + ((val - 199) / 301) * 200000);
+    document.getElementById('customReach').textContent = `≈ ${reach.toLocaleString('pt-BR')} pessoas alcançadas`;
+    document.querySelectorAll('.plan-opt').forEach(p => p.classList.remove('selected'));
+  }
+
+  function previewImages(e) {
+    const preview = document.getElementById('imgPreview');
+    Array.from(e.target.files).slice(0, 10).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.style.cssText = 'width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.1)';
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function showSuccess() {
+    document.getElementById('step4').style.display = 'none';
+    document.getElementById('stepsProgress').style.display = 'none';
+    const sc = document.getElementById('successScreen');
+    sc.style.display = 'block';
+    // Mark all steps done
+    for (let i = 1; i <= 4; i++) {
+      const sp = document.getElementById('sp' + i);
+      if (sp) { sp.classList.remove('active'); sp.classList.add('done'); }
+    }
+  }
+
+  // Pre-select plan from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const planParam = urlParams.get('plano');
+  if (planParam) {
+    document.querySelectorAll('.plan-opt').forEach(p => {
+      if (p.dataset.plan === planParam) {
+        document.querySelectorAll('.plan-opt').forEach(x => x.classList.remove('selected'));
+        p.classList.add('selected');
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AdsBoost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body class="dash-body">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <a href="../index.html" class="logo">Ads<span>Boost</span></a>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="sn-item active" data-page="overview"><span class="sn-icon">📊</span> Visão Geral</a>
+    <a href="#" class="sn-item" data-page="ads"><span class="sn-icon">📢</span> Meus Anúncios</a>
+    <a href="#" class="sn-item" data-page="analytics"><span class="sn-icon">📈</span> Analytics</a>
+    <a href="#" class="sn-item" data-page="audience"><span class="sn-icon">👥</span> Audiência</a>
+    <a href="#" class="sn-item" data-page="financeiro"><span class="sn-icon">💰</span> Financeiro</a>
+    <a href="#" class="sn-item" data-page="config"><span class="sn-icon">⚙️</span> Configurações</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <a href="anunciar.html" class="btn-primary" style="display:block;text-align:center;font-size:0.88rem;">+ Novo Anúncio</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="dash-main">
+
+  <!-- TOPBAR -->
+  <header class="dash-topbar">
+    <div class="dash-topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="dash-breadcrumb">Dashboard <span>/ Visão Geral</span></div>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Buscar anúncios..." />
+      </div>
+      <div class="notif-btn" id="notifBtn">
+        🔔 <span class="notif-badge">3</span>
+      </div>
+      <div class="user-avatar">JP</div>
+    </div>
+  </header>
+
+  <!-- PAGE: OVERVIEW -->
+  <div class="dash-page active" id="page-overview">
+    
+    <div class="dash-welcome">
+      <div>
+        <h1>Olá, João! 👋</h1>
+        <p>Seus anúncios estão performando <strong class="text-accent">muito bem</strong> hoje.</p>
+      </div>
+      <div class="date-badge">Sábado, 23 de Maio 2026 <span class="live-dot"></span> Ao vivo</div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon blue">👁️</div>
+        <div class="kpi-body">
+          <span>Visualizações hoje</span>
+          <strong class="kpi-num" data-target="12847">0</strong>
+          <div class="kpi-change up">↑ 23% vs ontem</div>
+        </div>
+        <div class="kpi-sparkline">
+          <svg viewBox="0 0 80 30"><polyline points="0,25 15,18 30,20 45,8 60,12 80,3" fill="none" stroke="#00b8d9" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green">🖱️</div>
+        <div class="kpi-body">
+          <span>Cliques hoje</span>
+          <strong class="kpi-num" data-target="1403">0</strong>
+          <div class="kpi-change up">↑ 18% vs ontem</div>
+        </div>
+        <div class="kpi-sparkline">
+          <svg viewBox="0 0 80 30"><polyline points="0,28 15,20 30,22 45,10 60,14 80,5" fill="none" stroke="#00f5a0" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon gold">💰</div>
+        <div class="kpi-body">
+          <span>Receita total</span>
+          <strong class="kpi-num" data-prefix="R$ " data-target="1289">0</strong>
+          <div class="kpi-change up">↑ 31% este mês</div>
+        </div>
+        <div class="kpi-sparkline">
+          <svg viewBox="0 0 80 30"><polyline points="0,30 15,22 30,18 45,12 60,8 80,2" fill="none" stroke="#f5c842" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon red">📢</div>
+        <div class="kpi-body">
+          <span>Anúncios ativos</span>
+          <strong class="kpi-num" data-target="7">0</strong>
+          <div class="kpi-change">de 10 no plano</div>
+        </div>
+        <div class="kpi-sparkline">
+          <svg viewBox="0 0 80 30"><polyline points="0,20 15,18 30,15 45,15 60,10 80,10" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+      
+      <!-- Main chart -->
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h3>Desempenho dos Anúncios</h3>
+          <div class="chart-tabs">
+            <button class="ctab active" data-range="7">7 dias</button>
+            <button class="ctab" data-range="30">30 dias</button>
+            <button class="ctab" data-range="90">90 dias</button>
+          </div>
+        </div>
+        <canvas id="mainChart" height="220"></canvas>
+      </div>
+
+      <!-- Donut -->
+      <div class="chart-card">
+        <div class="chart-header"><h3>Por Categoria</h3></div>
+        <canvas id="donutChart" height="200"></canvas>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+
+    </div>
+
+    <!-- ADS TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <h3>Anúncios Ativos</h3>
+        <a href="anunciar.html" class="btn-primary" style="font-size:0.82rem;padding:8px 18px;">+ Novo</a>
+      </div>
+      <div class="table-scroll">
+        <table class="ads-table">
+          <thead>
+            <tr>
+              <th>Anúncio</th>
+              <th>Plano</th>
+              <th>Views</th>
+              <th>Cliques</th>
+              <th>CTR</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="adsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <!-- /overview -->
+
+  <!-- PAGE: ANALYTICS -->
+  <div class="dash-page" id="page-analytics">
+    <div class="dash-welcome"><h1>Analytics Avançado 📈</h1><p>Acompanhe cada detalhe do desempenho.</p></div>
+    <div class="analytics-grid">
+      <div class="chart-card">
+        <div class="chart-header"><h3>Visualizações por Hora</h3></div>
+        <canvas id="hourChart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header"><h3>Cliques por Dispositivo</h3></div>
+        <canvas id="deviceChart" height="200"></canvas>
+      </div>
+      <div class="chart-card wide">
+        <div class="chart-header"><h3>Funil de Conversão</h3></div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: ADS -->
+  <div class="dash-page" id="page-ads">
+    <div class="dash-welcome"><h1>Meus Anúncios 📢</h1><p>Gerencie todos os seus anúncios.</p></div>
+    <div class="ads-grid" id="adsCardsGrid"></div>
+  </div>
+
+  <!-- PAGE: FINANCEIRO -->
+  <div class="dash-page" id="page-financeiro">
+    <div class="dash-welcome"><h1>Financeiro 💰</h1><p>Controle seus investimentos e resultados.</p></div>
+    <div class="fin-summary">
+      <div class="fin-card">
+        <span>Total Investido</span>
+        <strong>R$ 287,00</strong>
+        <p>Este mês</p>
+      </div>
+      <div class="fin-card green">
+        <span>Retorno Estimado</span>
+        <strong>R$ 4.320,00</strong>
+        <p>Baseado em conversões</p>
+      </div>
+      <div class="fin-card">
+        <span>ROI</span>
+        <strong>1.404%</strong>
+        <p>Retorno sobre investimento</p>
+      </div>
+    </div>
+    <div class="table-card" style="margin-top:24px;">
+      <div class="table-header"><h3>Histórico de Pagamentos</h3></div>
+      <div class="table-scroll">
+        <table class="ads-table">
+          <thead><tr><th>Data</th><th>Descrição</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody id="finTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: AUDIENCE -->
+  <div class="dash-page" id="page-audience">
+    <div class="dash-welcome"><h1>Audiência 👥</h1><p>Conheça quem viu seus anúncios.</p></div>
+    <div class="audience-grid">
+      <div class="aud-card">
+        <h4>Faixa Etária</h4>
+        <div class="bar-chart" id="ageChart"></div>
+      </div>
+      <div class="aud-card">
+        <h4>Gênero</h4>
+        <div class="gender-chart" id="genderChart"></div>
+      </div>
+      <div class="aud-card wide">
+        <h4>Top Estados</h4>
+        <div class="states-list" id="statesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: CONFIG -->
+  <div class="dash-page" id="page-config">
+    <div class="dash-welcome"><h1>Configurações ⚙️</h1><p>Personalize sua conta.</p></div>
+    <div class="config-grid">
+      <div class="config-card">
+        <h3>Perfil</h3>
+        <div class="config-field"><label>Nome</label><input type="text" value="João Pedro" /></div>
+        <div class="config-field"><label>Email</label><input type="email" value="joao@email.com" /></div>
+        <div class="config-field"><label>WhatsApp</label><input type="tel" value="(21) 99999-9999" /></div>
+        <button class="btn-primary" style="margin-top:16px;">Salvar</button>
+      </div>
+      <div class="config-card">
+        <h3>Notificações</h3>
+        <div class="toggle-row"><span>Email para novos cliques</span><label class="toggle"><input type="checkbox" checked /><span class="slider-toggle"></span></label></div>
+        <div class="toggle-row"><span>WhatsApp diário</span><label class="toggle"><input type="checkbox" /><span class="slider-toggle"></span></label></div>
+        <div class="toggle-row"><span>Alertas de performance</span><label class="toggle"><input type="checkbox" checked /><span class="slider-toggle"></span></label></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

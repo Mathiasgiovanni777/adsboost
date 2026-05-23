@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketplace — AdsBoost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <style>
+    body { padding-top: 68px; }
+    .mp-hero {
+      background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+      padding: 40px 0 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mp-hero-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px 28px; }
+    .mp-hero-inner h1 { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+    .mp-hero-inner p { color: var(--muted); font-size: 0.9rem; }
+    .mp-search {
+      display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;
+    }
+    .mp-search input {
+      flex: 1; min-width: 240px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      color: var(--text); font-family: var(--font-body); font-size: 0.9rem;
+      outline: none;
+    }
+    .mp-search input::placeholder { color: var(--muted); }
+    .mp-search select {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      color: var(--text); font-family: var(--font-body); font-size: 0.9rem;
+      outline: none; cursor: pointer;
+    }
+    .mp-search button {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--bg); padding: 12px 24px;
+      border-radius: var(--radius-sm); border: none;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .cat-tabs {
+      max-width: 1180px; margin: 0 auto;
+      padding: 0 24px;
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 0;
+    }
+    .cat-tabs::-webkit-scrollbar { height: 3px; }
+    .cat-tab {
+      flex-shrink: 0; padding: 10px 18px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      border: 1px solid transparent; border-bottom: none;
+      background: none; color: var(--muted); font-size: 0.85rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .cat-tab:hover { color: var(--text); }
+    .cat-tab.active {
+      background: var(--bg); border-color: var(--border);
+      color: var(--accent); font-weight: 600;
+    }
+    .mp-body {
+      max-width: 1180px; margin: 0 auto;
+      padding: 28px 24px;
+      display: grid; grid-template-columns: 220px 1fr;
+      gap: 24px;
+    }
+    .mp-filters {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      height: fit-content; position: sticky; top: 90px;
+    }
+    .mp-filters h3 { font-family: var(--font-head); font-size: 0.9rem; margin-bottom: 16px; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-group label {
+      display: block; font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .filter-option {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; cursor: pointer;
+    }
+    .filter-option input[type="checkbox"] { accent-color: var(--accent); }
+    .filter-option:hover { color: var(--text); }
+    .price-inputs { display: flex; gap: 8px; }
+    .price-inputs input {
+      flex: 1; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 10px;
+      color: var(--text); font-size: 0.82rem; outline: none; width: 0;
+    }
+    .mp-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .mp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    }
+    .mp-card:hover { transform: translateY(-4px); border-color: rgba(0,245,160,0.2); }
+    .mp-card.featured { border-color: rgba(245,200,66,0.3); }
+    .mp-card-img {
+      height: 160px; background: linear-gradient(135deg, var(--surface2), var(--bg3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative;
+    }
+    .mp-card-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--gold); color: var(--bg);
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .mp-card-body { padding: 14px; }
+    .mp-card-cat { font-size: 0.72rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .mp-card-title { font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .mp-card-price { font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+    .mp-card-price span { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .mp-card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); }
+    .btn-contact {
+      background: rgba(0,245,160,0.1); border: 1px solid rgba(0,245,160,0.2);
+      color: var(--accent); padding: 6px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-contact:hover { background: rgba(0,245,160,0.2); }
+    .mp-sort {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .mp-sort span { font-size: 0.85rem; color: var(--muted); }
+    .mp-sort select {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 14px;
+      color: var(--text); font-family: var(--font-body); font-size: 0.85rem; outline: none;
+    }
+    @media (max-width: 768px) {
+      .mp-body { grid-template-columns: 1fr; }
+      .mp-filters { position: static; display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="logo">Ads<span>Boost</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#como-funciona">Como Funciona</a></li>
+      <li><a href="../index.html#planos">Planos</a></li>
+      <li><a href="marketplace.html">Ver Anúncios</a></li>
+      <li><a href="dashboard.html" class="btn-nav">Dashboard</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="mp-hero">
+  <div class="mp-hero-inner">
+    <h1>Marketplace 🛒</h1>
+    <p>Encontre o que você procura entre milhares de anúncios verificados.</p>
+    <div class="mp-search">
+      <input type="text" placeholder="🔍  O que você está procurando?" id="searchInput" />
+      <select id="stateSelect">
+        <option value="">Todo Brasil</option>
+        <option>São Paulo</option><option>Rio de Janeiro</option>
+        <option>Minas Gerais</option><option>Bahia</option><option>Paraná</option>
+      </select>
+      <button onclick="filterAds()">Buscar</button>
+    </div>
+  </div>
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab active" data-cat="todos">🏠 Todos</button>
+    <button class="cat-tab" data-cat="veiculos">🚗 Veículos</button>
+    <button class="cat-tab" data-cat="imoveis">🏠 Imóveis</button>
+    <button class="cat-tab" data-cat="eletronicos">📱 Eletrônicos</button>
+    <button class="cat-tab" data-cat="moda">👗 Moda</button>
+    <button class="cat-tab" data-cat="servicos">🔧 Serviços</button>
+    <button class="cat-tab" data-cat="empregos">💼 Empregos</button>
+    <button class="cat-tab" data-cat="pets">🐾 Pets</button>
+    <button class="cat-tab" data-cat="cursos">📚 Cursos</button>
+  </div>
+</div>
+
+<div class="mp-body">
+  <!-- Filters -->
+  <aside class="mp-filters">
+    <h3>Filtros</h3>
+    <div class="filter-group">
+      <label>Preço</label>
+      <div class="price-inputs">
+        <input type="number" placeholder="Mín" />
+        <input type="number" placeholder="Máx" />
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>Tipo</label>
+      <label class="filter-option"><input type="checkbox" checked /> Venda</label>
+      <label class="filter-option"><input type="checkbox" checked /> Serviço</label>
+      <label class="filter-option"><input type="checkbox" /> Troca</label>
+      <label class="filter-option"><input type="checkbox" /> Doação</label>
+    </div>
+    <div class="filter-group">
+      <label>Plano do Anúncio</label>
+      <label class="filter-option"><input type="checkbox" checked /> Elite 🔥</label>
+      <label class="filter-option"><input type="checkbox" checked /> Pro</label>
+      <label class="filter-option"><input type="checkbox" checked /> Boost</label>
+      <label class="filter-option"><input type="checkbox" /> Starter</label>
+    </div>
+  </aside>
+
+  <!-- Grid -->
+  <div>
+    <div class="mp-sort">
+      <span id="countLabel">Mostrando <strong>48</strong> anúncios</span>
+      <select>
+        <option>Mais relevantes</option>
+        <option>Menor preço</option>
+        <option>Maior preço</option>
+        <option>Mais recentes</option>
+      </select>
+    </div>
+    <div class="mp-grid" id="mpGrid"></div>
+  </div>
+</div>
+
+<script>
+  const ads = [
+    { id:1, cat:'veiculos', icon:'🚗', title:'Honda Civic 2022 Touring', price:'R$ 89.000', loc:'São Paulo - SP', views:'4.820', featured:true, badge:'🔥 Elite' },
+    { id:2, cat:'eletronicos', icon:'📱', title:'iPhone 14 Pro 128GB', price:'R$ 4.200', loc:'Rio de Janeiro - RJ', views:'2.340', featured:false },
+    { id:3, cat:'imoveis', icon:'🏠', title:'Casa 3 quartos — Tijuca', price:'R$ 620.000', loc:'Rio de Janeiro - RJ', views:'8.910', featured:true, badge:'🏆 Elite' },
+    { id:4, cat:'servicos', icon:'🔧', title:'Conserto de Celulares', price:'A consultar', loc:'Belo Horizonte - MG', views:'980', featured:false },
+    { id:5, cat:'moda', icon:'👗', title:'Vestido de Festa GG', price:'R$ 250', loc:'Porto Alegre - RS', views:'1.560', featured:false },
+    { id:6, cat:'pets', icon:'🐾', title:'Labrador Filhote c/ Pedigree', price:'R$ 1.800', loc:'Curitiba - PR', views:'780', featured:false },
+    { id:7, cat:'cursos', icon:'📚', title:'Curso Marketing Digital', price:'R$ 497', loc:'Online', views:'3.200', featured:true, badge:'⭐ Pro' },
+    { id:8, cat:'veiculos', icon:'🏍️', title:'Moto Honda CB 500F 2021', price:'R$ 28.500', loc:'Salvador - BA', views:'2.100', featured:false },
+    { id:9, cat:'imoveis', icon:'🏢', title:'Kitnet Centro SP — Alugar', price:'R$ 1.400/mês', loc:'São Paulo - SP', views:'5.600', featured:true, badge:'🔥 Boost' },
+    { id:10, cat:'eletronicos', icon:'💻', title:'MacBook Pro M3 14"', price:'R$ 12.900', loc:'Florianópolis - SC', views:'4.300', featured:false },
+    { id:11, cat:'servicos', icon:'🎨', title:'Designer Gráfico Freelancer', price:'Desde R$ 150', loc:'Todo Brasil', views:'2.800', featured:false },
+    { id:12, cat:'empregos', icon:'💼', title:'Vaga Dev Full Stack Sênior', price:'R$ 8.000-15.000', loc:'Remoto', views:'6.400', featured:true, badge:'⭐ Pro' },
+  ];
+
+  function renderAds(list) {
+    const grid = document.getElementById('mpGrid');
+    grid.innerHTML = list.map(ad => `
+      <div class="mp-card ${ad.featured ? 'featured' : ''}">
+        <div class="mp-card-img">
+          ${ad.featured && ad.badge ? `<div class="mp-card-badge">${ad.badge}</div>` : ''}
+          ${ad.icon}
+        </div>
+        <div class="mp-card-body">
+          <div class="mp-card-cat">${ad.cat}</div>
+          <div class="mp-card-title">${ad.title}</div>
+          <div class="mp-card-price">${ad.price}</div>
+          <div class="mp-card-footer">
+            <span>📍 ${ad.loc}</span>
+            <button class="btn-contact">Contato</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('countLabel').innerHTML = `Mostrando <strong>${list.length}</strong> anúncios`;
+  }
+
+  let currentCat = 'todos';
+
+  function filterAds() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    let filtered = ads.filter(ad => {
+      const catMatch = currentCat === 'todos' || ad.cat === currentCat;
+      const textMatch = !q || ad.title.toLowerCase().includes(q) || ad.cat.includes(q);
+      return catMatch && textMatch;
+    });
+    renderAds(filtered);
+  }
+
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      filterAds();
+    });
+  });
+
+  renderAds(ads);
+</script>
+</body>
+</html>

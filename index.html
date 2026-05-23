@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdsBoost — Marketplace de Anúncios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Ads<span>Boost</span></a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona">Como Funciona</a></li>
+      <li><a href="#planos">Planos</a></li>
+      <li><a href="pages/marketplace.html">Ver Anúncios</a></li>
+      <li><a href="pages/dashboard.html" class="btn-nav">Dashboard</a></li>
+    </ul>
+    <button class="burger" id="burger">&#9776;</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="badge">🚀 Plataforma #1 de Tráfego Pago no Brasil</div>
+    <h1>Seu anúncio visto por <span class="highlight">milhares</span> de pessoas hoje</h1>
+    <p class="hero-sub">Comece com apenas <strong>R$ 9,00</strong> e alcance mais de <strong>2.000 pessoas reais</strong>. Quanto mais você investe, mais o algoritmo trabalha por você.</p>
+    <div class="hero-cta">
+      <a href="pages/anunciar.html" class="btn-primary">Anunciar Agora — R$ 9</a>
+      <a href="pages/marketplace.html" class="btn-ghost">Ver Marketplace</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="48200">0</span><span>Anúncios ativos</span></div>
+      <div class="stat"><span class="stat-num" data-target="1200000">0</span><span>Visualizações/dia</span></div>
+      <div class="stat"><span class="stat-num" data-target="9700">0</span><span>Anunciantes</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="mockup-card">
+      <div class="mockup-header">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span>Painel AdsBoost</span>
+      </div>
+      <div class="mockup-body">
+        <div class="mini-stat"><span>👁️ Alcance</span><strong>2.847</strong></div>
+        <div class="mini-stat"><span>🖱️ Cliques</span><strong>312</strong></div>
+        <div class="mini-stat green"><span>📈 CTR</span><strong>10.9%</strong></div>
+        <div class="mini-chart">
+          <svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,50 30,38 60,42 90,20 120,25 150,8 200,3"
+              fill="none" stroke="#00f5a0" stroke-width="2.5" stroke-linecap="round"/>
+            <polyline points="0,50 30,38 60,42 90,20 120,25 150,8 200,3 200,60 0,60"
+              fill="url(#g1)" opacity="0.3"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00f5a0"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="mini-footer">Plano Boost <span class="pill">R$ 29</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section" id="como-funciona">
+  <div class="container">
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-sub">Simples, rápido e eficiente. Em 3 passos seu anúncio está no ar.</p>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">✍️</div>
+        <h3>Crie seu anúncio</h3>
+        <p>Adicione título, descrição, fotos e informações de contato. Leva menos de 2 minutos.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">💳</div>
+        <h3>Escolha seu plano</h3>
+        <p>A partir de R$ 9. Quanto mais você investe, mais o algoritmo prioriza seu anúncio.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📢</div>
+        <h3>Receba visitantes</h3>
+        <p>Seu anúncio é exibido para milhares de pessoas. Acompanhe tudo no dashboard em tempo real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="section dark" id="planos">
+  <div class="container">
+    <h2 class="section-title">Planos de Impulsionamento</h2>
+    <p class="section-sub">Escolha o investimento ideal para o seu objetivo.</p>
+    <div class="plans-grid">
+
+      <div class="plan-card">
+        <div class="plan-tag">Starter</div>
+        <div class="plan-price">R$ <span>9</span></div>
+        <div class="plan-reach">~2.000 pessoas alcançadas</div>
+        <ul class="plan-features">
+          <li>✅ Anúncio por 7 dias</li>
+          <li>✅ 2.000+ visualizações</li>
+          <li>✅ Painel básico</li>
+          <li>✅ Suporte por email</li>
+          <li>❌ Posição prioritária</li>
+          <li>❌ Destaque visual</li>
+        </ul>
+        <a href="pages/anunciar.html?plano=starter" class="btn-plan">Começar</a>
+      </div>
+
+      <div class="plan-card popular">
+        <div class="plan-badge">🔥 Mais Popular</div>
+        <div class="plan-tag">Boost</div>
+        <div class="plan-price">R$ <span>29</span></div>
+        <div class="plan-reach">~8.000 pessoas alcançadas</div>
+        <ul class="plan-features">
+          <li>✅ Anúncio por 15 dias</li>
+          <li>✅ 8.000+ visualizações</li>
+          <li>✅ Dashboard completo</li>
+          <li>✅ Suporte prioritário</li>
+          <li>✅ Posição destacada</li>
+          <li>❌ Top do feed</li>
+        </ul>
+        <a href="pages/anunciar.html?plano=boost" class="btn-plan primary">Impulsionar</a>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-tag">Pro</div>
+        <div class="plan-price">R$ <span>79</span></div>
+        <div class="plan-reach">~25.000 pessoas alcançadas</div>
+        <ul class="plan-features">
+          <li>✅ Anúncio por 30 dias</li>
+          <li>✅ 25.000+ visualizações</li>
+          <li>✅ Dashboard premium</li>
+          <li>✅ Suporte WhatsApp</li>
+          <li>✅ Posição destacada</li>
+          <li>✅ Top do feed garantido</li>
+        </ul>
+        <a href="pages/anunciar.html?plano=pro" class="btn-plan">Assinar Pro</a>
+      </div>
+
+      <div class="plan-card elite">
+        <div class="plan-tag">Elite</div>
+        <div class="plan-price">R$ <span>199</span></div>
+        <div class="plan-reach">~80.000 pessoas alcançadas</div>
+        <ul class="plan-features">
+          <li>✅ Anúncio por 60 dias</li>
+          <li>✅ 80.000+ visualizações</li>
+          <li>✅ Analytics avançado</li>
+          <li>✅ Gerente dedicado</li>
+          <li>✅ #1 no feed</li>
+          <li>✅ Banner na home</li>
+        </ul>
+        <a href="pages/anunciar.html?plano=elite" class="btn-plan gold">Ser Elite</a>
+      </div>
+
+    </div>
+
+    <!-- Plano custom -->
+    <div class="custom-plan">
+      <h3>💡 Quer um plano personalizado?</h3>
+      <p>Invista qualquer valor acima de R$ 9. Nosso algoritmo calcula automaticamente o alcance proporcional ao seu investimento.</p>
+      <div class="custom-slider-wrap">
+        <label>Quanto quer investir? <strong id="slider-val">R$ 9</strong></label>
+        <input type="range" id="custom-slider" min="9" max="500" value="9" step="1" />
+        <div class="slider-reach">Alcance estimado: <strong id="reach-val">2.000</strong> pessoas</div>
+      </div>
+      <a href="pages/anunciar.html" class="btn-primary" id="custom-btn">Anunciar com R$ 9</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="section" id="categorias">
+  <div class="container">
+    <h2 class="section-title">Explore por Categoria</h2>
+    <div class="categories-grid">
+      <a href="pages/marketplace.html?cat=veiculos" class="cat-card">🚗<span>Veículos</span></a>
+      <a href="pages/marketplace.html?cat=imoveis" class="cat-card">🏠<span>Imóveis</span></a>
+      <a href="pages/marketplace.html?cat=eletronicos" class="cat-card">📱<span>Eletrônicos</span></a>
+      <a href="pages/marketplace.html?cat=moda" class="cat-card">👗<span>Moda</span></a>
+      <a href="pages/marketplace.html?cat=servicos" class="cat-card">🔧<span>Serviços</span></a>
+      <a href="pages/marketplace.html?cat=empregos" class="cat-card">💼<span>Empregos</span></a>
+      <a href="pages/marketplace.html?cat=pets" class="cat-card">🐾<span>Pets</span></a>
+      <a href="pages/marketplace.html?cat=esportes" class="cat-card">⚽<span>Esportes</span></a>
+      <a href="pages/marketplace.html?cat=cursos" class="cat-card">📚<span>Cursos</span></a>
+      <a href="pages/marketplace.html?cat=alimentacao" class="cat-card">🍔<span>Alimentação</span></a>
+      <a href="pages/marketplace.html?cat=beleza" class="cat-card">💄<span>Beleza</span></a>
+      <a href="pages/marketplace.html?cat=outros" class="cat-card">✨<span>Outros</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section dark">
+  <div class="container">
+    <h2 class="section-title">O que dizem nossos anunciantes</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Investi R$ 29 e vendi meu carro em 2 dias. Mais de 8 mil pessoas viram meu anúncio. Incrível!"</p>
+        <div class="t-author"><div class="t-avatar">MR</div><div><strong>Marcos R.</strong><span>São Paulo - SP</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Minha loja de roupas triplicou as vendas em um mês usando o plano Pro. O dashboard é muito completo."</p>
+        <div class="t-author"><div class="t-avatar">AC</div><div><strong>Ana C.</strong><span>Rio de Janeiro - RJ</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Anunciei meu serviço de manutenção por R$ 9 e já tive 15 novos clientes na primeira semana."</p>
+        <div class="t-author"><div class="t-avatar">JF</div><div><strong>João F.</strong><span>Belo Horizonte - MG</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Ads<span>Boost</span></a>
+      <p>A melhor plataforma de tráfego pago do Brasil. Alcance milhares de pessoas com poucos reais.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Plataforma</h4>
+      <a href="pages/marketplace.html">Ver anúncios</a>
+      <a href="pages/anunciar.html">Anunciar</a>
+      <a href="pages/dashboard.html">Dashboard</a>
+    </div>
+    <div class="footer-links">
+      <h4>Suporte</h4>
+      <a href="#">Central de ajuda</a>
+      <a href="#">Termos de uso</a>
+      <a href="#">Privacidade</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contato</h4>
+      <a href="#">contato@adsboost.com.br</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 AdsBoost. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
